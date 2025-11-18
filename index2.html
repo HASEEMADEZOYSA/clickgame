@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>クリックゲーム</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            font-family: 'Arial', sans-serif;
+        }
+        .game-container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        #score {
+            font-size: 48px;
+            color: #FF6B6B;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        #clickBtn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        #clickBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.3);
+        }
+        #clickBtn:active {
+            transform: scale(0.95);
+        }
+        .reset {
+            margin-top: 20px;
+            background: #FF6B6B;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🎮 クリックゲーム</h1>
+        <div id="score">0</div>
+        <button id="clickBtn">クリック!</button>
+        <br>
+        <button class="reset" onclick="resetScore()">リセット</button>
+    </div>
+
+    <script>
+        let score = 0;
+        const btn = document.getElementById('clickBtn');
+        const scoreDisplay = document.getElementById('score');
+
+        btn.addEventListener('click', () => {
+            score++;
+            scoreDisplay.textContent = score;
+            
+            const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8'];
+            scoreDisplay.style.color = colors[Math.floor(Math.random() * colors.length)];
+        });
+
+        function resetScore() {
+            score = 0;
+            scoreDisplay.textContent = score;
+            scoreDisplay.style.color = '#FF6B6B';
+        }
+    </script>
+</body>
+</html>
